@@ -79,7 +79,7 @@ const SubmodulePocPanel = () => {
                 Re-render
               </Button>
               <Typography variant="body2" color="text.secondary">
-                Rendered at {renderedAt} · count {reloadCount}
+                Rendered at {renderedAt} - count {reloadCount}
               </Typography>
             </Stack>
           </Stack>

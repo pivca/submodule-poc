@@ -1,16 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import ExtensionIcon from '@mui/icons-material/Extension'
 import RefreshIcon from '@mui/icons-material/Refresh'
-import {
-  Alert,
-  Box,
-  Button,
-  Chip,
-  Divider,
-  Paper,
-  Stack,
-  Typography,
-} from '@mui/material'
+import { Alert, Box, Button, Chip, Divider, Paper, Stack, Typography } from '@mui/material'
 
 const getRenderedAt = () =>
   new Intl.DateTimeFormat(undefined, {
@@ -21,7 +12,7 @@ const getRenderedAt = () =>
 
 const SubmodulePocPanel = () => {
   const [reloadCount, setReloadCount] = useState(0)
-  const renderedAt = useMemo(() => getRenderedAt(), [reloadCount])
+  const renderedAt = getRenderedAt()
 
   return (
     <Box
@@ -33,22 +24,21 @@ const SubmodulePocPanel = () => {
       }}
     >
       <Stack spacing={3} sx={{ maxWidth: 920 }}>
-        <Stack direction="row" spacing={1.5} alignItems="center">
+        <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
           <ExtensionIcon color="primary" />
           <Box>
             <Typography variant="h4" component="h1">
               Submodule POC
             </Typography>
             <Typography variant="body2" color="text.secondary">
-              This screen is imported from a git submodule under
-              src/features/submodule-poc.
+              This screen is imported from a git submodule under src/features/submodule-poc.
             </Typography>
           </Box>
         </Stack>
 
         <Alert severity="success">
-          Edit the submodule component and the parent Vite dev server should
-          hot reload this route without being restarted.
+          Edit the submodule component and the parent Vite dev server should hot reload this route
+          without being restarted.
         </Alert>
 
         <Paper variant="outlined" sx={{ p: 3, borderRadius: 2 }}>
@@ -56,7 +46,7 @@ const SubmodulePocPanel = () => {
             <Stack
               direction={{ xs: 'column', sm: 'row' }}
               spacing={1}
-              alignItems={{ xs: 'flex-start', sm: 'center' }}
+              sx={{ alignItems: { xs: 'flex-start', sm: 'center' } }}
             >
               <Chip label="git submodule" color="primary" variant="outlined" />
               <Chip label="React feature" color="secondary" variant="outlined" />
@@ -66,11 +56,11 @@ const SubmodulePocPanel = () => {
             <Divider />
 
             <Typography>
-              Parent route state is still normal React state, while the source
-              for this panel can live and evolve in its own repository.
+              Parent route state is still normal React state, while the source for this panel can
+              live and evolve in its own repository.
             </Typography>
 
-            <Stack direction="row" spacing={2} alignItems="center">
+            <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
               <Button
                 variant="contained"
                 startIcon={<RefreshIcon />}
